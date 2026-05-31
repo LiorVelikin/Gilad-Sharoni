@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>גלעד שרוני – עבודות חיפויי אבן</title>
+  <meta name="description" content="מומחים לחיפויי אבן יבש ורטוב לפרויקטים גדולים. עובדים מול קבלנים, יזמים וחברות בנייה תוך הקפדה על מקצועיות ואיכות.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --stone: #F7F3EE;
+      --stone-dark: #EDE6DC;
+      --accent: #C96A35;
+      --accent-dark: #A8541F;
+      --text: #1A1514;
+      --text-muted: #6B6058;
+      --border: #E8DDD4;
+      --font: 'Rubik', 'Arial', sans-serif;
+      --max: 1160px;
+      --nav-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      direction: rtl;
+      text-align: right;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    /* ── SKIP LINK ── */
+    .skip {
+      position: absolute;
+      top: -48px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 0 0 8px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: top 0.2s;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0; }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 200;
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-phone {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.18s;
+    }
+    .nav-phone:hover,
+    .nav-phone:focus-visible { color: var(--accent); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: 7px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      box-shadow: 0 4px 18px rgba(201,106,53,.32);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      border-color: rgba(255,255,255,.4);
+      backdrop-filter: blur(4px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.24);
+      border-color: rgba(255,255,255,.65);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: var(--nav-h);
+      position: relative;
+      height: 88vh;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(.68);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to left, rgba(15,10,6,.72) 0%, rgba(15,10,6,.28) 55%, transparent 100%),
+        linear-gradient(to top, rgba(15,10,6,.45) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(201,106,53,.38);
+      border-radius: 40px;
+      padding: 6px 16px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.8vw, 76px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      max-width: 680px;
+      text-wrap: balance;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.7vw, 18px);
+      color: rgba(255,255,255,.82);
+      max-width: 500px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-ctas .btn { font-size: 15px; padding: 13px 30px; }
+
+    /* ── TRUST BAR ── */
+    .trustbar {
+      background: var(--text);
+      padding: 22px 28px;
+    }
+
+    .trustbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px 60px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .trust-icon {
+      color: var(--accent);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION CHROME ── */
+    .sec {
+      padding: 96px 28px;
+    }
+
+    .sec-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .sec-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      width: 44px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .sec-title {
+      font-size: clamp(28px, 3.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      text-wrap: balance;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+    }
+
+    .sec-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.85;
+      margin-bottom: 56px;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 20px;
+    }
+
+    .scard {
+      background: var(--stone);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 30px;
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+    .scard:hover {
+      box-shadow: 0 10px 36px rgba(0,0,0,.09);
+      transform: translateY(-3px);
+    }
+
+    .scard-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(201,106,53,.28);
+    }
+
+    .scard h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .scard p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── WHY US ── */
+    .why-bg {
+      background: var(--stone);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .why-text .sec-desc { margin-bottom: 36px; }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 3px 10px rgba(201,106,53,.3);
+    }
+
+    .feature-item-body strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .feature-item-body span {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .why-image-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.13);
+      position: relative;
+    }
+
+    .why-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+      pointer-events: none;
+    }
+
+    .why-image-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-bg {
+      background: #0E0C09;
+      padding: 96px 28px;
+    }
+
+    .gallery-bg .sec-label { color: var(--accent); }
+    .gallery-bg .sec-title { color: #fff; }
+    .gallery-bg .sec-desc { color: rgba(255,255,255,.5); }
+    .gallery-bg .divider { background: var(--accent); }
+
+    .gallery-grid {
+      columns: 3;
+      column-gap: 10px;
+    }
+
+    .gitem {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      overflow: hidden;
+      border-radius: 10px;
+      position: relative;
+      display: block;
+    }
+
+    .gitem img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .gitem:hover img { transform: scale(1.04); }
+
+    .gitem::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(to top, rgba(0,0,0,.35) 0%, transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .gitem:hover::after { opacity: 1; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-left h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .contact-left p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+
+    .cdetail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+    .cdetail:hover,
+    .cdetail:focus-visible {
+      border-color: var(--accent);
+      background: var(--stone);
+      box-shadow: 0 4px 16px rgba(201,106,53,.1);
+    }
+
+    .cdetail-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    /* ── FORM ── */
+    .form {
+      background: var(--stone);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+
+    .fg label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .fg input,
+    .fg textarea,
+    .fg select {
+      font-family: var(--font);
+      font-size: 16px; /* 16px minimum prevents iOS Safari zoom on focus */
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .fg input:focus,
+    .fg textarea:focus,
+    .fg select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201,106,53,.13);
+    }
+
+    .fg textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .fg select {
+      cursor: pointer;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .submit {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0E0C09;
+      color: rgba(255,255,255,.42);
+      padding: 28px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    footer strong { color: rgba(255,255,255,.75); }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── MOBILE STICKY CTA ── */
+    .mob-cta { display: none; }
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .why-split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .why-image-wrap { order: -1; }
+      .why-image-wrap img { height: 300px; }
+
+      .gallery-grid { columns: 2; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      :root { --nav-h: 60px; }
+
+      /* Body padding for sticky CTA bar */
+      body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+
+      /* Nav */
+      .nav-inner { padding: 0 16px; }
+      .nav-logo img { height: 36px; }
+      .nav-right { gap: 12px; }
+      .nav-right .btn { display: none; }
+      .nav-phone {
+        background: var(--accent);
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .nav-phone:hover,
+      .nav-phone:focus-visible { color: #fff; }
+
+      /* Hero */
+      .hero { height: auto; min-height: 80vh; }
+      .hero-body { padding: 0 18px; }
+      .hero-overlay {
+        background:
+          rgba(15,10,6,.55),
+          linear-gradient(to top, rgba(15,10,6,.6) 0%, transparent 55%);
+      }
+      .eyebrow { font-size: 10px; letter-spacing: 1.2px; padding: 5px 12px; }
+      .hero-ctas { flex-direction: column; gap: 10px; }
+      .hero-ctas .btn { width: 100%; justify-content: center; min-height: 50px; font-size: 16px; }
+
+      /* Trust bar */
+      .trustbar { padding: 20px 16px; }
+      .trustbar-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 16px;
+        justify-items: start;
+      }
+
+      /* Sections */
+      .sec { padding: 56px 18px; }
+      .gallery-bg { padding: 56px 18px; }
+      .sec-desc { margin-bottom: 36px; font-size: 15px; }
+
+      /* Services */
+      .scard { padding: 24px 20px; }
+
+      /* Why us */
+      .why-image-wrap img { height: 210px; }
+      .why-text .sec-desc { margin-bottom: 20px; }
+
+      /* Gallery */
+      .gallery-grid { columns: 2; column-gap: 8px; }
+      .gitem { margin-bottom: 8px; border-radius: 8px; }
+
+      /* Contact */
+      .contact-left p { margin-bottom: 20px; }
+      .form { padding: 20px 16px; gap: 14px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Footer */
+      footer { padding: 20px 16px; font-size: 12px; }
+      .footer-sep { display: block; }
+      footer p {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      footer p .sep { display: none; }
+
+      /* Mobile sticky CTA */
+      .mob-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 150;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 20px rgba(0,0,0,.12);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .mob-cta-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 12px;
+        font-family: var(--font);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        min-height: 56px;
+        cursor: pointer;
+      }
+
+      .mob-cta-call {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .mob-cta-msg {
+        background: #fff;
+        color: var(--text);
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .mob-cta-btn span { font-size: 13px; }
+      .hero h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">דלג לתוכן הראשי</a>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="ניווט ראשי">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="גלעד שרוני – דף הבית">
+        <img src="images/logo.png" alt="גלעד שרוני – עבודות חיפויי אבן" width="160" height="46">
+      </a>
+      <div class="nav-right">
+        <a href="tel:0504883355" class="nav-phone" aria-label="התקשר: 050-4883355">050-4883355</a>
+        <a href="#contact" class="btn btn-primary">צור קשר</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="כותרת">
+      <img
+        src="images/project5.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="hero-img"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      >
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="eyebrow" aria-hidden="true">
+          <span class="eyebrow-dot"></span>
+          מומחי חיפויי אבן לפרויקטים גדולים
+        </div>
+        <h1>חיפויי אבן<br>ברמה אחרת</h1>
+        <p class="hero-sub">
+          עובדים מול קבלנים, יזמים וחברות בנייה תוך הקפדה על מקצועיות, איכות ביצוע ועמידה בלוחות זמנים.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">השאירו פרטים</a>
+          <a href="#projects" class="btn btn-ghost">הפרויקטים שלנו</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trustbar" role="list" aria-label="ערכי הליבה שלנו">
+      <div class="trustbar-inner">
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>חיפוי אבן יבש</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>חיפוי אבן רטוב</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>צוות מקצועי ומנוסה</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>סטנדרט עבודה גבוה</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span>פרויקטים גדולים ומורכבים</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="sec" id="services" aria-labelledby="services-h">
+      <div class="sec-inner">
+        <span class="sec-label">השירותים שלנו</span>
+        <div class="divider" aria-hidden="true"></div>
+        <h2 class="sec-title" id="services-h">מומחים לכל סוגי<br>חיפויי האבן</h2>
+        <p class="sec-desc">פתרונות חיפוי אבן מקצועיים לפרויקטים בכל הגדלים – ממגדלי מגורים ובתי מלון ועד מבני יוקרה.</p>
+        <div class="services-grid">
+          <div class="scard">
+            <div class="scard-icon" aria-hidden="true">🏗️</div>
+            <h3>חיפוי אבן יבש</h3>
+            <p>מערכת חיפוי מתקדמת המעניקה חזות אסתטית מרהיבה עם יתרונות בידוד תרמי ועמידות לאורך שנים.</p>
+          </div>
+          <div class="scard">
+            <div class="scard-icon" aria-hidden="true">🪨</div>
+            <h3>חיפוי אבן רטוב</h3>
+            <p>עבודת חיפוי קלאסית עם טיח מיוחד לחיבור האבן לקיר, מתאימה לסוגי אבן שונים ולכל תנאי סביבה.</p>
+          </div>
+          <div class="scard">
+            <div class="scard-icon" aria-hidden="true">🏢</div>
+            <h3>פרויקטים גדולים</h3>
+            <p>ניסיון עשיר בביצוע פרויקטים בקנה מידה גדול – מגדלי מגורים, בתי מלון ומבני מסחר יוקרתיים.</p>
+          </div>
+          <div class="scard">
+            <div class="scard-icon" aria-hidden="true">📋</div>
+            <h3>ליווי מלא לכל פרויקט</h3>
+            <p>מלווים את הפרויקט משלב התכנון ועד המסירה הסופית, עם ירידה לפרטים הקטנים ועמידה בלוחות זמנים.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="sec why-bg" aria-labelledby="why-h">
+      <div class="sec-inner">
+        <div class="why-split">
+          <div class="why-text">
+            <span class="sec-label">למה לבחור בנו</span>
+            <div class="divider" aria-hidden="true"></div>
+            <h2 class="sec-title" id="why-h">עבודה מדויקת,<br>תוצאה שמחזיקה<br>לאורך שנים</h2>
+            <p class="sec-desc">אנחנו מאמינים בעבודה מדויקת, שירות מקצועי ותוצאה איכותית. כל פרויקט מקבל את מלוא תשומת הלב שלנו משלב התכנון ועד למסירה.</p>
+            <ul class="feature-list" aria-label="יתרונות העבודה עם גלעד שרוני">
+              <li class="feature-item">
+                <span class="feature-check" aria-hidden="true">✓</span>
+                <div class="feature-item-body">
+                  <strong>עמידה בזמנים</strong>
+                  <span>מתחייבים ללוחות זמנים ועומדים בהם בכל פרויקט, ללא תירוצים.</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-check" aria-hidden="true">✓</span>
+                <div class="feature-item-body">
+                  <strong>מקצועיות ואיכות ביצוע</strong>
+                  <span>צוות מיומן עם שנות ניסיון בפרויקטי בנייה מורכבים ודרישות איכות גבוהות.</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-check" aria-hidden="true">✓</span>
+                <div class="feature-item-body">
+                  <strong>ירידה לפרטים הקטנים</strong>
+                  <span>מדייקים בכל שלב – מבחירת האבן וקרוב החתכים ועד גמר הפינות.</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-check" aria-hidden="true">✓</span>
+                <div class="feature-item-body">
+                  <strong>ממשק ישיר עם הלקוח</strong>
+                  <span>עובדים ישירות מול קבלנים, יזמים וחברות בנייה – ללא מתווכים.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="why-image-wrap">
+            <img
+              src="images/project4.jpeg"
+              alt="בניין יוקרה עם חיפוי אבן – פרויקט גלעד שרוני"
+              width="560"
+              height="520"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-bg" id="projects" aria-labelledby="gallery-h">
+      <div class="sec-inner">
+        <span class="sec-label">הפרויקטים שלנו</span>
+        <div class="divider" aria-hidden="true"></div>
+        <h2 class="sec-title" id="gallery-h">עבודות שאנחנו<br>גאים בהן</h2>
+        <p class="sec-desc">מבחר מפרויקטי חיפוי האבן שביצענו – מגדלי מגורים, בתי מלון ומבני יוקרה ברחבי הארץ.</p>
+
+        <div class="gallery-grid" role="list" aria-label="גלריית פרויקטים">
+
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project3.jpeg"
+              alt="מגדל מגורים עם חיפוי אבן – נוף עירוני בשקיעה"
+              width="760"
+              height="950"
+              loading="lazy"
+            >
+          </div>
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project4.jpeg"
+              alt="בניין יוקרה עם חיפוי אבן ירושלמי"
+              width="760"
+              height="570"
+              loading="lazy"
+            >
+          </div>
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project1.jpeg"
+              alt="בניין עם חיפוי אבן חיצוני – פרויקט גדול"
+              width="760"
+              height="570"
+              loading="lazy"
+            >
+          </div>
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project2.jpeg"
+              alt="חזית בניין מגורים גבוה – חיפוי אבן מגורש"
+              width="760"
+              height="950"
+              loading="lazy"
+            >
+          </div>
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project6.jpeg"
+              alt="מתחם מגורים יוקרתי עם חיפוי אבן"
+              width="760"
+              height="570"
+              loading="lazy"
+            >
+          </div>
+          <div class="gitem" role="listitem">
+            <img
+              src="images/project5.jpeg"
+              alt="מבנה מסחרי גדול – חיפוי אבן בהיקף רחב"
+              width="760"
+              height="570"
+              loading="lazy"
+            >
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec" id="contact" aria-labelledby="contact-h">
+      <div class="sec-inner">
+        <span class="sec-label">צור קשר</span>
+        <div class="divider" aria-hidden="true"></div>
+        <h2 class="sec-title" id="contact-h">בואו נדבר על<br>הפרויקט שלכם</h2>
+        <div class="contact-grid">
+
+          <div class="contact-left">
+            <h3>השאירו פרטים ונחזור אליכם</h3>
+            <p>אנחנו עובדים מול קבלנים, יזמים וחברות בנייה. נשמח לשמוע על הפרויקט שלכם ולספק הצעה מקצועית.</p>
+            <a href="tel:0504883355" class="cdetail" aria-label="התקשר: 050-4883355">
+              <span class="cdetail-ico" aria-hidden="true">📞</span>
+              <span>050-4883355</span>
+            </a>
+            <a href="mailto:Gilissharini@gmail.com" class="cdetail" aria-label="שלח מייל">
+              <span class="cdetail-ico" aria-hidden="true">📧</span>
+              <span>Gilissharini@gmail.com</span>
+            </a>
+          </div>
+
+          <form class="form" aria-label="טופס יצירת קשר" novalidate>
+            <p class="form-title">השאירו פרטים</p>
+            <div class="form-row">
+              <div class="fg">
+                <label for="name">שם מלא</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="ישראל ישראלי…"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+              <div class="fg">
+                <label for="phone">טלפון</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="05X-XXXXXXX…"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                >
+              </div>
+            </div>
+            <div class="fg">
+              <label for="email">דוא"ל <span style="font-weight:400;color:var(--text-muted)">(אופציונלי)</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="your@email.com…"
+                autocomplete="email"
+                spellcheck="false"
+              >
+            </div>
+            <div class="fg">
+              <label for="ptype">סוג פרויקט</label>
+              <select id="ptype" name="ptype" autocomplete="off">
+                <option value="">בחרו סוג פרויקט…</option>
+                <option value="residential">מגדל מגורים</option>
+                <option value="hotel">בית מלון</option>
+                <option value="luxury">מבנה יוקרה</option>
+                <option value="commercial">מסחרי / משרדים</option>
+                <option value="other">אחר</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="msg">פרטים נוספים</label>
+              <textarea id="msg" name="msg" placeholder="ספרו לנו על הפרויקט…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit">שלחו פרטים</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      <span>© <span id="yr"></span> <strong>גלעד שרוני – עבודות חיפויי אבן</strong></span>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <a href="tel:0504883355">050-4883355</a>
+      <span class="sep">&nbsp;·&nbsp;</span>
+      <a href="mailto:Gilissharini@gmail.com">Gilissharini@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- MOBILE STICKY CTA -->
+  <div class="mob-cta" role="complementary" aria-label="פעולות מהירות">
+    <a href="tel:0504883355" class="mob-cta-btn mob-cta-call" aria-label="התקשרו עכשיו: 050-4883355">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.19h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      <span>התקשרו עכשיו</span>
+    </a>
+    <a href="#contact" class="mob-cta-btn mob-cta-msg" aria-label="השאירו פרטים">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>השאירו פרטים</span>
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
